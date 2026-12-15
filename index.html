@@ -516,6 +516,7 @@ function triggerSpecial(r,c,cell){
  afterAction(true);
 }
 function afterAction(cost){
+ gravity(grid,rndColor);
  pendingAfter=true;busy=true;
  syncBoard();
 }
