@@ -454,6 +454,9 @@ function goalsDone(){
  for(var k in goals)if(goals[k]>0)return false;
  return true;
 }
+function applyGoals(counts){
+ for(var k in counts)if(goals[k]!==undefined&&counts[k]>0)goals[k]=Math.max(0,goals[k]-counts[k]);
+}
 /* ---------- tap flow ---------- */
 function handleTap(clientX,clientY){
  if(busy||!gameOn)return;
@@ -472,7 +475,7 @@ function handleTap(clientX,clientY){
  if(!cell)return;
  if(hammerOn){
   hammerOn=false;hammerLeft=0;updateHammer();sfx('hammer');
-  clearCells(grid,[[rc.r,rc.c]],false);
+  applyGoals(clearCells(grid,[[rc.r,rc.c]],false));
   afterAction(false);
   return;
  }
@@ -489,6 +492,7 @@ function handleTap(clientX,clientY){
  var big=cl.length>=5;
  sfx(big?'bigpop':['pop1','pop2','pop3'][(Math.random()*3)|0]);
  var counts=clearCells(grid,cl,false);
+ applyGoals(counts);
  if(big){
   var st=specialTypeFor(cl.length);
   grid[rc.r][rc.c]={c:cell.c,s:st,crate:false,obj:null,new:true,stay:true,ph:Math.random()*6.28};
@@ -511,6 +515,7 @@ function triggerSpecial(r,c,cell){
  grid[r][c]=null;
  if(cell.obj)popAnim(cell.obj);
  var n=clearCells(grid,cells,true);
+ applyGoals(n);
  score+=n&&(cells.length*15)||0;
  showPop(window.innerWidth/2,window.innerHeight/2,'+'+(cells.length*15),'#fff',24);
  afterAction(true);
