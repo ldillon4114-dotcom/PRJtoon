@@ -188,7 +188,7 @@ function clearCells(g,cells,hitCrates){
  for(i=0;i<cells.length;i++){
   var r=cells[i][0],c=cells[i][1],cell=g[r][c];
   if(!cell||cell.crate)continue;
-  if(cell.obj&&cell.obj.popAnim)cell.obj.popAnim();
+  if(cell.obj)popAnim(cell.obj);
   counts[cell.c]=(counts[cell.c]||0)+1;
   g[r][c]=null;cleared.push([r,c]);
  }
@@ -201,7 +201,7 @@ function clearCells(g,cells,hitCrates){
    var cr=g[nr][nc];
    if(cr&&cr.crate&&!done[nr+'_'+nc]&&(hitCrates||true)){
     done[nr+'_'+nc]=1;
-    if(cr.obj&&cr.obj.popAnim)cr.obj.popAnim();
+    if(cr.obj)popAnim(cr.obj);
     g[nr][nc]=null;broken++;
    }
   }
@@ -348,7 +348,7 @@ function bx(c){return (c-(COLS-1)/2)*STEP;}
 function byy(r){return ((ROWS-1)/2-r)*STEP;}
 function popAnim(g3){
  pops.push({o:g3,t:0});
- g3.userData.dead=true;
+ g3.userData.rc=null;g3.userData.dead=true;
 }
 function wig(o){wigs.push({o:o,t:0});}
 function burst(x,y,z,hex){
@@ -488,7 +488,7 @@ function triggerSpecial(r,c,cell){
   sfx('disco');
  }
  grid[r][c]=null;
- if(cell.obj&&cell.obj.popAnim)cell.obj.popAnim();
+ if(cell.obj)popAnim(cell.obj);
  var n=clearCells(grid,cells,true);
  score+=n&&(cells.length*15)||0;
  showPop(window.innerWidth/2,window.innerHeight/2,'+'+(cells.length*15),'#fff',24);
@@ -672,7 +672,7 @@ function loop(t){
  }
  camYaw+=(camTgtYaw-camYaw)*0.08;camPitch+=(camTgtPitch-camPitch)*0.08;
  var sw=Math.sin(t*0.0004)*0.04;
- camera.position.set(Math.sin(camYaw+sw)*15,1.5+camPitch*2.2,Math.cos(camYaw+sw)*15);
+ camera.position.set(Math.sin(camYaw+sw)*18.5,1.5+camPitch*2.2,Math.cos(camYaw+sw)*18.5);
  camera.lookAt(0,-0.4,0);
  renderer.render(scene,camera);
 }
